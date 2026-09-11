@@ -14,7 +14,7 @@ Built-in terrain types are `flat`, `slope`, `stairs`, `noise`, and `obstacle_mix
 
 The playground includes platforms, trenches, stairs, hollow stairs, ramps, independent square stepping stones, triangle obstacles, horizontal tire rings, slalom poles, sandpits, and high walls. The default platform height is `0.8 m` and the default stepping-stone side length is `0.2 m`. A trench consists of two truncated isosceles-ramp sides with a `0.3 m` center gap and `0.3 m` height. Triangle obstacles default to approximately `30°`, alternate left/right, use `stagger=0.8 m` to avoid face-to-face placement, and rotate every pair by `pair_yaw=90°`.
 
-The default tire-ring outside diameter is `0.74 m`, and the default stepping-stone side length is `0.2 m`. These values can be edited in the PyQt editor. Sandpits default to a surface height of `0.06 m` and expose adjustable roughness, potholes, and gravel parameters.
+The default tire-ring outside diameter is `0.74 m`, and the default stepping-stone side length is `0.2 m`. These values can be edited in the browser editor. Sandpits default to a surface height of `0.06 m` and expose adjustable roughness, potholes, and gravel parameters.
 
 ## Quick start
 
@@ -26,7 +26,7 @@ On Linux/macOS, create the environment and install dependencies with:
 ./install.sh
 ```
 
-To install and launch the PyQt editor in English:
+To install and launch the browser editor in English:
 
 ```bash
 ./install.sh --run --language en
@@ -89,9 +89,9 @@ python3 -m terrain_generator.cli \
 
 Use the mouse to rotate, zoom, and pan the view. Close the window to exit. `--validate --view` performs both validation and visualization.
 
-## PyQt playground editor
+## Browser playground editor
 
-The blue-and-white PyQt editor is obstacle-oriented:
+The browser editor is obstacle-oriented:
 
 - Select an obstacle type and review the object list on the left.
 - Preview the arena from above in the center.
@@ -105,13 +105,13 @@ Launch the editor in English with:
 arenax --edit --language en --output generated/my_arena
 ```
 
-The CLI entry point is `arenax`. Chinese remains the default; use `--language en` for the English editor and embedded simulation page.
-You can also click the **English** button in the editor to switch languages at runtime. The embedded simulation page provides the same switch in its header, and the current scene is preserved.
+The CLI entry point is `arenax`. Chinese remains the default; use `--language en` for the editor.
+The editor opens at `http://127.0.0.1:8765` and can be bound to another host or port with `--host` and `--port`.
 
 The right panel provides robot selection, export, and a page-navigation arrow:
 
 - **No robot / M20 / Go2**: select whether to export a plain scene or a scene with the corresponding bundled robot and ONNX policy.
-- **Export and view in MuJoCo**: export the scene and open the second page in the same PyQt application. The second page embeds a lightweight MuJoCo `Renderer`.
+- **Export MuJoCo scene**: export the scene from the browser, then validate or view the generated XML with the CLI.
 
 M20 and Go2 use independent MuJoCo scenes, assets, policies, and runtime configurations. Go2's `go2_amp_dreamwaq` 20,000-step checkpoint is retained as a training artifact; deployment uses the converted `policies/go2/policy.onnx`.
 
@@ -133,12 +133,12 @@ The embedded mode does not start a separate MuJoCo viewer or control-panel proce
 The legacy standalone control-panel entry point now supports both robots. Select the matching policy profile with `--robot`:
 
 ```bash
-python3 -m terrain_generator.simulation.control_panel \
+python3 -m terrain_generator.cli \
   --robot m20 \
   --xml generated/m20_playground/terrain.xml \
   --policy policies/m20/policy.onnx
 
-python3 -m terrain_generator.simulation.control_panel \
+python3 -m terrain_generator.cli \
   --robot go2 \
   --xml generated/go2_arena/terrain.xml \
   --policy policies/go2/policy.onnx

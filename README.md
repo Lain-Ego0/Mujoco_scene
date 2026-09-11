@@ -30,7 +30,7 @@ Robot Terrain & Policy Validation Environment
 
 机器人 play 测试障碍组件：高台、鸿沟、台阶、镂空台阶、斜坡、独立小方柱梅花桩、三角障碍、平放汽车轮胎圈、绕杆、沙坑、高墙。高台默认高度 `0.8 m`，梅花桩默认边长 `0.2 m`；鸿沟由两侧截断等腰梯形斜坡组成，中间间隙 `0.3 m`、高度 `0.3 m`，并可调上底、下底和长度。三角障碍默认采用约 `30°` 坡度，按左、右、左、右交错，并带有通过方向错位参数 `stagger=0.8m`，避免左右障碍面对面；每两个障碍按 `pair_yaw=90°` 旋转。
 
-默认尺寸约定：轮胎圈外径 `0.74 m`、梅花桩边长 `0.2 m`；这些尺寸都可以在 PyQt 编辑器右侧障碍参数中修改。
+默认尺寸约定：轮胎圈外径 `0.74 m`、梅花桩边长 `0.2 m`；这些尺寸都可以在 Web 编辑器右侧障碍参数中修改。
 沙坑默认表面高度为 `0.06 m`，并带有可调的曲面起伏、坑洼和碎石参数；这些参数同样可以在编辑器中调整。
 
 ## 快速开始
@@ -126,9 +126,9 @@ python3 -m terrain_generator.cli \
 
 导出的 XML 会保留基础场景中的机器人、asset 和 worldbody 内容；对带有网格资源的机器人 include 会自动展开，并把资源路径转换为可加载的路径。
 
-## 蓝白色 PyQt 图形化编辑器
+## 浏览器场地编辑器
 
-编辑器使用蓝白色界面，所有操作都以障碍对象为中心：左侧选择新增障碍类型和对象列表，中间是场地俯视预览，右侧编辑当前障碍的参数。点击空白处按当前类型新增，点击障碍即可选中；按住 Ctrl 点击障碍进入单对象编辑，可直接拖动障碍改变位置，使用右侧旋转按钮改变朝向，最后点击“保存障碍”或“删除”。
+编辑器使用本地 Web UI，所有操作都以障碍对象为中心：左侧选择新增障碍类型和地形参数，中间是场地俯视预览，右侧编辑当前障碍的参数。点击空白处按当前类型新增，点击障碍即可选中并拖动，最后点击“导出 MuJoCo”生成场景文件。
 
 ```bash
 arenax \
@@ -162,7 +162,7 @@ arenax \
 
   M20 与 Go2 使用独立的三层资源，不会共享关节顺序或控制参数：
   `assets/<robot>/mjcf/`（模型资产）→ `policies/<robot>/`（策略）→ `configs/<robot>.yaml`（观测、PD 与关节映射）。Go2 的 FR/RL/RR 默认姿态已与训练部署脚本一致，避免启动时向一侧倾斜。
-- **导出并在 MuJoCo 查看**：导出完成后点击右侧 `→`，进入同一个 PyQt 应用的第二页。第二页左侧仅保留速度和手动重置，右侧是通过 MuJoCo `Renderer` 内嵌的轻量化渲染画面；勾选机器人选项时同时运行 M20 ONNX 策略。
+- **导出 MuJoCo 场景**：导出完成后，输出目录包含 `terrain.xml`、`terrain.png`、`terrain.json` 和 `scene.json`，可使用 CLI 的 `--validate` 或 `--view` 继续验证。
 
 编辑器预览中的红色圆形标记是内置 M20 的默认出生区域（世界坐标 `x=0, y=0`，
 基座高度约 `1.0 m`）。放置障碍时应避开该区域；自定义机器人 XML 的出生位姿可能不同。
@@ -174,12 +174,12 @@ arenax \
 如需使用旧的独立控制面板入口，现在也支持两种机器人。通过 `--robot` 选择对应的配置和策略：
 
 ```bash
-python3 -m terrain_generator.simulation.control_panel \
+python3 -m terrain_generator.cli \
   --robot m20 \
   --xml generated/m20_playground/terrain.xml \
   --policy policies/m20/policy.onnx
 
-python3 -m terrain_generator.simulation.control_panel \
+python3 -m terrain_generator.cli \
   --robot go2 \
   --xml generated/go2_arena/terrain.xml \
   --policy policies/go2/policy.onnx

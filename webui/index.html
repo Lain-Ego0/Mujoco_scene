@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ArenaX Robotics</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="topbar"><div><span class="eyebrow">ARENA X / ROBOTICS</span><h1>场地编辑器</h1></div><div class="top-actions"><span id="scene-state">未保存</span><button id="export" class="primary">导出 MuJoCo</button></div></header>
+<main class="workspace">
+<aside class="sidebar left-panel">
+<section><div class="section-title">场地</div><div class="stats"><strong id="element-count">0</strong><span>障碍组件</span><strong id="arena-size">20 × 12 m</strong><span>编辑范围</span></div></section>
+<section><div class="section-title">添加障碍</div><div id="tools" class="tool-grid"></div><button id="preset" class="secondary full">载入标准测试场地</button><button id="clear" class="ghost full">清空场地</button></section>
+<section><div class="section-title">地形配置</div><label>类型<select id="terrain-kind"><option>flat</option><option>slope</option><option>stairs</option><option>noise</option><option>obstacle_mix</option></select></label><div class="two-col"><label>长度<input id="terrain-length" type="number" step="0.1"></label><label>宽度<input id="terrain-width" type="number" step="0.1"></label></div><label>高度<input id="terrain-height" type="number" step="0.05"></label></section>
+</aside>
+<section class="stage-panel"><div class="stage-head"><div><span class="eyebrow">TOP-DOWN VIEW</span><h2>测试场地</h2></div><div class="hint">点击空白处放置当前障碍 · 拖动已选障碍移动</div></div><div class="stage-wrap"><svg id="arena" viewBox="0 0 1000 600" role="img" aria-label="Arena preview"></svg></div><div class="legend"><span><i class="spawn"></i>M20 初始区域</span><span><i class="terrain"></i>地形边界</span><span id="coordinates">x 0.00 · y 0.00</span></div></section>
+<aside class="sidebar right-panel"><section><div class="section-title">障碍列表</div><div id="element-list" class="element-list"></div></section><section id="inspector" class="inspector"><div class="section-title">障碍属性</div><p class="muted">选择一个障碍查看参数</p></section><section class="note"><strong>导出说明</strong><p>导出结果包含 terrain.xml、terrain.png、terrain.json 和 scene.json，可直接用于 MuJoCo 验证。</p></section></aside>
+</main><div id="toast" class="toast" role="status"></div><script src="/static/app.js"></script>
+</body></html>

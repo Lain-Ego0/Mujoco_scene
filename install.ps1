@@ -5,7 +5,7 @@ param(
 )
 
 # Create the project virtual environment, install ArenaX Robotics, and optionally launch
-# the graphical editor. Requires Python 3.10+ and the Python launcher or python
+# the Web UI editor. Requires Python 3.10+ and the Python launcher or python
 # executable on PATH.
 
 $ErrorActionPreference = "Stop"
@@ -43,10 +43,10 @@ Write-Host "Installation complete. Activate with:"
 Write-Host "  .\.venv\Scripts\Activate.ps1"
 
 if ($Run) {
-    Write-Host "Launching the ArenaX Robotics editor..."
+    Write-Host "Launching the ArenaX Robotics Web UI..."
     & $VenvPython -m terrain_generator.cli --edit --language $Language --output (Join-Path $RootDir "generated\editor")
     exit $LASTEXITCODE
 }
 
-Write-Host "Launch the editor with:"
+Write-Host "Launch the Web UI editor with:"
 Write-Host "  .\.venv\Scripts\python.exe -m terrain_generator.cli --edit --output generated\editor"

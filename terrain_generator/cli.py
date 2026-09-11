@@ -41,7 +41,9 @@ def build_parser() -> argparse.ArgumentParser:
                         help="XML stem/name to load from --terrain-library (default: first)")
     parser.add_argument("--base-scene", type=Path, help="append the arena to an existing robot MuJoCo scene")
     parser.add_argument("--no-test-ball", action="store_true", help="do not add the demo free ball")
-    parser.add_argument("--edit", action="store_true", help="open the graphical arena editor")
+    parser.add_argument("--edit", action="store_true", help="start the browser-based arena editor")
+    parser.add_argument("--host", default="127.0.0.1", help="Web UI bind host")
+    parser.add_argument("--port", type=int, default=8765, help="Web UI bind port")
     parser.add_argument("--language", choices=("zh", "en"), default="zh",
                         help="language for graphical interfaces (default: zh)")
     parser.add_argument("--policy", type=Path, help="run an ONNX policy in the generated or supplied XML scene")
@@ -60,7 +62,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.edit:
         from .editor import launch_editor
 
-        launch_editor(args.output, args.base_scene, args.language)
+        launch_editor(args.output, args.base_scene, args.language, args.host, args.port)
         return 0
 
     if args.terrain_library:

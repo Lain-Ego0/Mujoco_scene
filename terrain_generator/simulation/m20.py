@@ -49,9 +49,8 @@ class OnnxPolicy:
         try:
             import onnxruntime as ort
         except ImportError as first_error:  # pragma: no cover - depends on local setup
-            # The Qt editor can be launched by an IDE using system Python.
-            # Reuse the repository environment's packages in that case so
-            # the embedded page remains in the same PyQt application.
+            # The Web UI can be launched with a different interpreter.
+            # Reuse the repository environment's packages in that case.
             # ``m20.py`` lives in terrain_generator/simulation/, so walking
             # exactly two parents (the old location) no longer reaches the
             # repository root.  Locate the first ancestor that owns .venv so
@@ -107,7 +106,7 @@ class OnnxPolicy:
 
 
 class M20ControlClient:
-    """Receive commands from the separate PyQt control panel process."""
+    """Receive commands from an optional external control client."""
 
     def __init__(self, simulation: "M20Simulation", host: str, port: int) -> None:
         self.simulation = simulation

@@ -16,7 +16,7 @@ usage() {
 Usage: ./install.sh [options]
 
 Options:
-  --run             install dependencies and launch the PyQt editor
+  --run             install dependencies and launch the Web UI editor
   --python VERSION  choose the Python version managed by uv (default: 3.12)
   --language LANG   language for the editor: zh or en (default: zh)
   -h, --help        show this help message
@@ -113,7 +113,7 @@ echo "Installing ArenaX Robotics and its dependencies..."
 
 echo "Running installation checks..."
 echo "  Checking runtime dependencies..."
-"$VENV_PYTHON" -c 'import mujoco, numpy, onnxruntime, yaml; import PyQt5'
+"$VENV_PYTHON" -c 'import fastapi, mujoco, numpy, onnxruntime, uvicorn, yaml'
 echo "  Checking terrain CLI..."
 "$VENV_PYTHON" -m terrain_generator.cli --help >/dev/null
 echo "  Installation checks passed."
@@ -122,9 +122,9 @@ echo "Installation complete. Activate with:"
 echo "  source \"$VENV_DIR/bin/activate\""
 
 if [[ "$RUN_EDITOR" -eq 1 ]]; then
-  echo "Launching the ArenaX Robotics editor..."
+  echo "Launching the ArenaX Robotics Web UI..."
   exec "$VENV_PYTHON" -m terrain_generator.cli --edit --language "$LANGUAGE" --output "$ROOT_DIR/generated/editor"
 fi
 
-echo "Launch the editor with:"
+echo "Launch the Web UI editor with:"
 echo "  \"$VENV_PYTHON\" -m terrain_generator.cli --edit --output generated/editor"

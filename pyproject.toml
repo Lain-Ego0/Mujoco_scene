@@ -10,7 +10,8 @@ requires-python = ">=3.10"
 dependencies = [
   "numpy>=1.23",
   "mujoco>=3.0",
-  "PyQt5>=5.15",
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
   "onnxruntime>=1.18",
   "PyYAML>=6.0",
   "glfw>=2.7",
